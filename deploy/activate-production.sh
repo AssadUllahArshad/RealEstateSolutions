@@ -16,6 +16,8 @@ previous_target=""
 [[ "$("${php_bin}" -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')" == "8.4" ]] || { echo "EstateFlow requires PHP 8.4." >&2; exit 2; }
 [[ -d "${release_dir}" ]] || { echo "Uploaded release does not exist." >&2; exit 2; }
 [[ -f "${shared_dir}/.env" ]] || { echo "Shared production .env is missing." >&2; exit 2; }
+[[ -n "${web_root}" ]] || { echo "Production web root is required so public assets can be published." >&2; exit 2; }
+[[ -f "${release_dir}/public/build/manifest.json" ]] || { echo "Built frontend manifest is missing from release." >&2; exit 2; }
 
 mkdir -p "${shared_dir}/tmp" "${shared_dir}/storage/app/customer-documents" "${shared_dir}/storage/framework/cache" \
   "${shared_dir}/storage/framework/sessions" "${shared_dir}/storage/framework/views" \
@@ -56,17 +58,16 @@ cd "${release_dir}"
 
 ln -sfn "${release_dir}" "${current_link}"
 
-if [[ -n "${web_root}" ]]; then
-  [[ "${web_root}" =~ ^[a-zA-Z0-9_./-]+$ ]] || { echo "Unsafe public web-root path." >&2; exit 2; }
-  [[ -f "${web_root}/.estateflow-public" ]] || { echo "Missing EstateFlow public-root marker." >&2; exit 2; }
-  rsync -a --delete --exclude='.estateflow-public' "${release_dir}/public/" "${web_root}/"
-  printf 'upload_tmp_dir="%s"\n' "${shared_dir}/tmp" > "${web_root}/.user.ini"
-  sed \
-    -e "s#__DIR__.'/../storage#'${deploy_root}/current/storage#g" \
-    -e "s#__DIR__.'/../vendor#'${deploy_root}/current/vendor#g" \
-    -e "s#__DIR__.'/../bootstrap#'${deploy_root}/current/bootstrap#g" \
-    "${release_dir}/public/index.php" > "${web_root}/index.php"
-fi
+[[ "${web_root}" =~ ^[a-zA-Z0-9_./-]+$ ]] || { echo "Unsafe public web-root path." >&2; exit 2; }
+[[ -f "${web_root}/.estateflow-public" ]] || { echo "Missing EstateFlow public-root marker." >&2; exit 2; }
+rsync -a --delete --exclude='.estateflow-public' "${release_dir}/public/" "${web_root}/"
+printf 'upload_tmp_dir="%s"\n' "${shared_dir}/tmp" > "${web_root}/.user.ini"
+sed \
+  -e "s#__DIR__.'/../storage#'${deploy_root}/current/storage#g" \
+  -e "s#__DIR__.'/../vendor#'${deploy_root}/current/vendor#g" \
+  -e "s#__DIR__.'/../bootstrap#'${deploy_root}/current/bootstrap#g" \
+  "${release_dir}/public/index.php" > "${web_root}/index.php"
+[[ -s "${web_root}/build/manifest.json" ]] || { echo "Frontend manifest was not copied to the public web root." >&2; exit 2; }
 
 "${php_bin}" "${current_link}/artisan" up
 trap - ERR
