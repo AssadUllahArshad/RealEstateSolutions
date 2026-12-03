@@ -195,7 +195,7 @@ export default function OwnerReports({
                             <Button
                                 type="button"
                                 className="h-11"
-                                variant="ghost"
+                                variant="outline"
                                 onClick={() => router.get('/reports/owners')}
                             >
                                 {t('Clear')}

@@ -373,10 +373,7 @@ export default function OwnerPayouts({
                                     </article>
                                 ))}
                             </div>
-                            <Pager
-                                prev_page_url={payouts.prev_page_url}
-                                next_page_url={payouts.next_page_url}
-                            />
+                            <Pager {...payouts} />
                         </>
                     )}
                 </section>

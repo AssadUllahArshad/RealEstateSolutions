@@ -116,7 +116,7 @@ export default function Customers({
                         <Button
                             type="button"
                             className="h-11"
-                            variant="ghost"
+                            variant="outline"
                             onClick={() => router.get('/customers')}
                         >
                             {t('Clear')}

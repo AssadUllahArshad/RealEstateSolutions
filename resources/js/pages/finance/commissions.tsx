@@ -165,9 +165,14 @@ export default function Commissions({
                                 type="date"
                             />
                         </div>
-                        <Button className="h-11 w-full self-end md:w-auto">
-                            {t('Apply filters')}
-                        </Button>
+                        <div className="flex flex-wrap gap-2 self-end">
+                            <Button className="h-11">
+                                {t('Apply filters')}
+                            </Button>
+                            <Button asChild variant="outline" className="h-11">
+                                <a href="/finance/commissions">{t('Clear')}</a>
+                            </Button>
+                        </div>
                     </form>
                     <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
                         <ExportMenu

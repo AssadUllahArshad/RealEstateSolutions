@@ -527,10 +527,7 @@ export default function Charges({
                                     </li>
                                 ))}
                             </ul>
-                            <Pager
-                                prev_page_url={charges.prev_page_url}
-                                next_page_url={charges.next_page_url}
-                            />
+                            <Pager {...charges} />
                         </>
                     ) : (
                         <EmptyState

@@ -188,10 +188,7 @@ export default function DataManagement({
                                 ))}
                             </div>
                         )}
-                        <Pager
-                            prev_page_url={records.prev_page_url}
-                            next_page_url={records.next_page_url}
-                        />
+                        <Pager {...records} />
                     </section>
                 </div>
                 {recentDeletions.length > 0 && (

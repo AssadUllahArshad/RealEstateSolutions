@@ -672,9 +672,16 @@ export default function Reconciliation(props: Props) {
                             max={props.businessDate}
                             defaultValue={props.filters.to}
                         />
-                        <Button className="h-11" variant="outline">
-                            {t('Load statement period')}
-                        </Button>
+                        <div className="flex flex-wrap gap-2 self-end">
+                            <Button className="h-11">
+                                {t('Load statement period')}
+                            </Button>
+                            <Button asChild variant="outline" className="h-11">
+                                <a href="/finance/reconciliation">
+                                    {t('Clear')}
+                                </a>
+                            </Button>
+                        </div>
                     </form>
                 </section>
                 {props.selectedAccount && (

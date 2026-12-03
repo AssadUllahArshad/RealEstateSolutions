@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { formatPkr } from '@/lib/format-pkr';
 import { useTranslate } from '@/lib/i18n';
-import { HoldBadge, StatCard } from '@/components/office-ui';
+import { HoldBadge, Pager, StatCard } from '@/components/office-ui';
 import {
     Dialog,
     DialogContent,
@@ -475,17 +475,14 @@ export default function Inventory({
                     <div className="space-y-4 border-b bg-muted/20 p-4 sm:p-5">
                         <form
                             aria-label={t('Plot filters')}
-                            className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-9"
+                            className="ef-filter-grid"
                             onSubmit={(event) => {
                                 event.preventDefault();
                                 visit({ ...search, view: filters.view });
                             }}
                         >
-                            <div className="min-w-0 sm:col-span-2">
-                                <Label
-                                    htmlFor="inventory-search"
-                                    className="sr-only"
-                                >
+                            <div className="min-w-0">
+                                <Label htmlFor="inventory-search">
                                     {t('Search plot number')}
                                 </Label>
                                 <Input
@@ -501,142 +498,168 @@ export default function Inventory({
                                     maxLength={64}
                                 />
                             </div>
-                            <select
-                                aria-label={t('Filter by block')}
-                                className={selectClass}
-                                value={search.block_id}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        block_id: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="">{t('All blocks')}</option>
-                                {blocks.map((block) => (
-                                    <option key={block.id} value={block.id}>
-                                        {block.code}
+                            <label>
+                                <span>{t('Filter by block')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.block_id}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            block_id: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="">{t('All blocks')}</option>
+                                    {blocks.map((block) => (
+                                        <option key={block.id} value={block.id}>
+                                            {block.code}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                            <label>
+                                <span>{t('Filter by size')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.size_id}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            size_id: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="">{t('All sizes')}</option>
+                                    {sizes.map((size) => (
+                                        <option key={size.id} value={size.id}>
+                                            {size.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                            <label>
+                                <span>{t('Filter by category')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.category}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            category: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="">
+                                        {t('All categories')}
                                     </option>
-                                ))}
-                            </select>
-                            <select
-                                aria-label={t('Filter by size')}
-                                className={selectClass}
-                                value={search.size_id}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        size_id: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="">{t('All sizes')}</option>
-                                {sizes.map((size) => (
-                                    <option key={size.id} value={size.id}>
-                                        {size.label}
+                                    <option value="residential">
+                                        {t('Residential')}
                                     </option>
-                                ))}
-                            </select>
-                            <select
-                                aria-label={t('Filter by category')}
-                                className={selectClass}
-                                value={search.category}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        category: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="">{t('All categories')}</option>
-                                <option value="residential">
-                                    {t('Residential')}
-                                </option>
-                                <option value="commercial">
-                                    {t('Commercial')}
-                                </option>
-                            </select>
-                            <select
-                                aria-label={t('Sort plots')}
-                                className={selectClass}
-                                value={search.sort}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        sort: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="number">
-                                    {t('Plot number A–Z')}
-                                </option>
-                                <option value="number_desc">
-                                    {t('Plot number Z–A')}
-                                </option>
-                                <option value="newest">
-                                    {t('Newest first')}
-                                </option>
-                                <option value="price">
-                                    {t('Price low to high')}
-                                </option>
-                                <option value="price_desc">
-                                    {t('Price high to low')}
-                                </option>
-                            </select>
-                            <select
-                                aria-label={t('Filter by hold state')}
-                                className={selectClass}
-                                value={search.hold}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        hold: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="">{t('All hold states')}</option>
-                                <option value="none">
-                                    {t('No active hold or block')}
-                                </option>
-                                <option value="reservation">{t('Held')}</option>
-                                <option value="block">{t('Blocked')}</option>
-                                <option value="booked">{t('Booked')}</option>
-                                <option value="file_submitted">
-                                    {t('File Submitted')}
-                                </option>
-                            </select>
-                            <select
-                                aria-label={t('Filter by plot owner')}
-                                className={selectClass}
-                                value={search.owner_id}
-                                onChange={(event) =>
-                                    setSearch({
-                                        ...search,
-                                        owner_id: event.target.value,
-                                    })
-                                }
-                            >
-                                <option value="">{t('All owners')}</option>
-                                <option value="0">
-                                    {t('Unassigned plots')}
-                                </option>
-                                {owners.map((owner) => (
-                                    <option key={owner.id} value={owner.id}>
-                                        {owner.name}
+                                    <option value="commercial">
+                                        {t('Commercial')}
                                     </option>
-                                ))}
-                            </select>
-                            <Button className="h-11 w-full" variant="outline">
-                                {t('Apply filters')}
-                            </Button>
-                            <Button
-                                type="button"
-                                className="h-11 w-full"
-                                variant="ghost"
-                                onClick={() => visit({ view: filters.view })}
-                            >
-                                {t('Clear')}
-                            </Button>
+                                </select>
+                            </label>
+                            <label>
+                                <span>{t('Sort plots')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.sort}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            sort: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="number">
+                                        {t('Plot number A–Z')}
+                                    </option>
+                                    <option value="number_desc">
+                                        {t('Plot number Z–A')}
+                                    </option>
+                                    <option value="newest">
+                                        {t('Newest first')}
+                                    </option>
+                                    <option value="price">
+                                        {t('Price low to high')}
+                                    </option>
+                                    <option value="price_desc">
+                                        {t('Price high to low')}
+                                    </option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>{t('Filter by hold state')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.hold}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            hold: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="">
+                                        {t('All hold states')}
+                                    </option>
+                                    <option value="none">
+                                        {t('No active hold or block')}
+                                    </option>
+                                    <option value="reservation">
+                                        {t('Held')}
+                                    </option>
+                                    <option value="block">
+                                        {t('Blocked')}
+                                    </option>
+                                    <option value="booked">
+                                        {t('Booked')}
+                                    </option>
+                                    <option value="file_submitted">
+                                        {t('File Submitted')}
+                                    </option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>{t('Filter by plot owner')}</span>
+                                <select
+                                    className={selectClass}
+                                    value={search.owner_id}
+                                    onChange={(event) =>
+                                        setSearch({
+                                            ...search,
+                                            owner_id: event.target.value,
+                                        })
+                                    }
+                                >
+                                    <option value="">{t('All owners')}</option>
+                                    <option value="0">
+                                        {t('Unassigned plots')}
+                                    </option>
+                                    {owners.map((owner) => (
+                                        <option key={owner.id} value={owner.id}>
+                                            {owner.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                            <div className="flex flex-wrap gap-2">
+                                <Button className="h-11">
+                                    {t('Apply filters')}
+                                </Button>
+                                <Button
+                                    type="button"
+                                    className="h-11"
+                                    variant="outline"
+                                    onClick={() =>
+                                        visit({ view: filters.view })
+                                    }
+                                >
+                                    {t('Clear')}
+                                </Button>
+                            </div>
                         </form>
                         <div className="flex items-center justify-between gap-3">
                             <p className="text-xs text-muted-foreground">
@@ -865,24 +888,7 @@ export default function Inventory({
                             </table>
                         </div>
                     )}
-                    <nav
-                        className="flex items-center justify-between border-t p-4 text-sm"
-                        aria-label="Inventory pages"
-                    >
-                        {plots.prev_page_url ? (
-                            <Link href={plots.prev_page_url}>Previous</Link>
-                        ) : (
-                            <span />
-                        )}
-                        <span className="text-xs text-muted-foreground">
-                            Page {plots.current_page} of {plots.last_page}
-                        </span>
-                        {plots.next_page_url ? (
-                            <Link href={plots.next_page_url}>Next</Link>
-                        ) : (
-                            <span />
-                        )}
-                    </nav>
+                    <Pager {...plots} />
                 </section>
                 <section className="rounded-xl border bg-card p-5">
                     <h2 className="font-semibold">Recent catalogue activity</h2>

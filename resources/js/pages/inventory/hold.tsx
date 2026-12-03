@@ -1,3 +1,4 @@
+import { Pager } from '@/components/office-ui';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -264,23 +265,7 @@ export default function PlotHold({
                             </li>
                         ))}
                     </ul>
-                    <nav
-                        className="mt-3 flex justify-between text-sm"
-                        aria-label="Hold history pages"
-                    >
-                        {history.prev_page_url ? (
-                            <Link href={history.prev_page_url}>
-                                {t('Previous')}
-                            </Link>
-                        ) : (
-                            <span />
-                        )}
-                        {history.next_page_url && (
-                            <Link href={history.next_page_url}>
-                                {t('Next')}
-                            </Link>
-                        )}
-                    </nav>
+                    <Pager {...history} />
                 </section>
             </div>
         </>
