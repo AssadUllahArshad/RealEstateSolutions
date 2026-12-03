@@ -124,9 +124,16 @@ export default function Receipts({
                                 defaultValue={q}
                                 placeholder={t('Search customer name')}
                             />
-                            <Button className="h-11" variant="outline">
-                                {t('Search')}
-                            </Button>
+                            <div className="flex flex-wrap gap-2 self-end">
+                                <Button className="h-11">{t('Search')}</Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-11"
+                                >
+                                    <a href="/finance/receipts">{t('Clear')}</a>
+                                </Button>
+                            </div>
                         </form>
                         <span className="text-xs text-muted-foreground">
                             {receipts.total} {t('prepared records')}

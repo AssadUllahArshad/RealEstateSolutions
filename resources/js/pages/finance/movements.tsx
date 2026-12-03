@@ -162,9 +162,12 @@ export default function Movements({
                             type="date"
                             defaultValue={filters.to}
                         />
-                        <Button className="h-11" variant="outline">
-                            {t('Filter')}
-                        </Button>
+                        <div className="flex flex-wrap gap-2 self-end">
+                            <Button className="h-11">{t('Filter')}</Button>
+                            <Button asChild variant="outline" className="h-11">
+                                <a href="/finance/movements">{t('Clear')}</a>
+                            </Button>
+                        </div>
                     </form>
                     {movements.data.length ? (
                         <>
@@ -207,10 +210,7 @@ export default function Movements({
                                     </li>
                                 ))}
                             </ul>
-                            <Pager
-                                prev_page_url={movements.prev_page_url}
-                                next_page_url={movements.next_page_url}
-                            />
+                            <Pager {...movements} />
                         </>
                     ) : (
                         <EmptyState

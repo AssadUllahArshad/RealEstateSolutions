@@ -101,9 +101,14 @@ export default function FinanceOverview({
                                 defaultValue={filters.to}
                             />
                         </label>
-                        <Button className="h-11" variant="outline">
-                            {t('Apply period')}
-                        </Button>
+                        <div className="flex flex-wrap gap-2 self-end">
+                            <Button className="h-11">
+                                {t('Apply period')}
+                            </Button>
+                            <Button asChild variant="outline" className="h-11">
+                                <a href="/finance">{t('Clear')}</a>
+                            </Button>
+                        </div>
                     </form>
                     <p className="mt-3 text-xs leading-5 text-muted-foreground">
                         {t('Karachi business date')}: {businessDate}

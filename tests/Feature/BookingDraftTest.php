@@ -57,6 +57,22 @@ class BookingDraftTest extends TestCase
         return ['customer_id' => $this->customer->id, 'plot_id' => $this->plot->id, 'quoted_price' => '9999999999999999.98', 'notes' => 'DEMO proposal only', 'creation_key' => (string) Str::uuid()];
     }
 
+    public function test_plot_picker_includes_all_matching_unbooked_plots(): void
+    {
+        foreach (range(1, 97) as $number) {
+            app(Catalogue::class)->plot($this->admin, [
+                'block_id' => $this->plot->block_id,
+                'plot_size_id' => $this->plot->plot_size_id,
+                'number' => sprintf('B-%03d', $number),
+            ]);
+        }
+
+        $this->actingAs($this->agent)->get('/sales/new')
+            ->assertInertia(fn (Assert $page) => $page->has('plots', 98)->where('plots.97.number', 'B-097'));
+        $this->get('/sales/new?plot_q=B-097')
+            ->assertInertia(fn (Assert $page) => $page->has('plots', 1)->where('plots.0.number', 'B-097'));
+    }
+
     public function test_preparation_is_scoped_read_only_and_never_treats_uploads_as_received_money(): void
     {
         $draft = app(BookingDrafts::class)->save($this->agent, $this->payload());

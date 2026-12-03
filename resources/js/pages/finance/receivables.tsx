@@ -149,9 +149,12 @@ export default function Receivables({
                                 {t('Any outstanding')}
                             </option>
                         </select>
-                        <Button className="h-11" variant="outline">
-                            {t('Filter')}
-                        </Button>
+                        <div className="flex flex-wrap gap-2 self-end">
+                            <Button className="h-11">{t('Filter')}</Button>
+                            <Button asChild variant="outline" className="h-11">
+                                <a href="/finance/receivables">{t('Clear')}</a>
+                            </Button>
+                        </div>
                     </form>
 
                     {receivables.data.length ? (
@@ -285,10 +288,7 @@ export default function Receivables({
                                     );
                                 })}
                             </ul>
-                            <Pager
-                                prev_page_url={receivables.prev_page_url}
-                                next_page_url={receivables.next_page_url}
-                            />
+                            <Pager {...receivables} />
                         </>
                     ) : (
                         <EmptyState

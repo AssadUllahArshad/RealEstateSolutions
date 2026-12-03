@@ -341,7 +341,7 @@ export default function Edit(props: Props) {
                     </summary>
                     <p className="mt-3 text-xs text-muted-foreground">
                         {t(
-                            'Lists show up to 30 matches. Search before editing; changing this search reloads the form.',
+                            'All unbooked plots are listed unless you search by plot number. Customer search shows up to 30 matches. Search before editing; it reloads the form.',
                         )}
                     </p>
                     <form method="get" className="mt-4 flex flex-wrap gap-3">

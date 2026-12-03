@@ -342,8 +342,8 @@ const ur = {
     'Pricing & installments': 'قیمت اور اقساط',
     'Review & confirm booking': 'بکنگ کا جائزہ اور تصدیق',
     'Find a different customer or plot': 'مختلف کسٹمر یا پلاٹ تلاش کریں',
-    'Lists show up to 30 matches. Search before editing; changing this search reloads the form.':
-        'فہرست زیادہ سے زیادہ 30 نتائج دکھاتی ہے۔ ترمیم سے پہلے تلاش کریں؛ تلاش تبدیل کرنے سے فارم دوبارہ لوڈ ہوگا۔',
+    'All unbooked plots are listed unless you search by plot number. Customer search shows up to 30 matches. Search before editing; it reloads the form.':
+        'پلاٹ نمبر سے تلاش نہ کریں تو تمام غیر بک شدہ پلاٹ دکھائے جاتے ہیں۔ کسٹمر کی تلاش میں زیادہ سے زیادہ 30 نتائج دکھائے جاتے ہیں۔ ترمیم سے پہلے تلاش کریں کیونکہ فارم دوبارہ لوڈ ہوتا ہے۔',
     'Find customer': 'کسٹمر تلاش کریں',
     'Customer name': 'کسٹمر کا نام',
     'Find plot': 'پلاٹ تلاش کریں',

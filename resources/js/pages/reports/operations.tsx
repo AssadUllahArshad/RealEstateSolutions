@@ -156,7 +156,7 @@ export default function OperationalReports({
                             <Button
                                 type="button"
                                 className="h-11"
-                                variant="ghost"
+                                variant="outline"
                                 onClick={() =>
                                     router.get('/reports/operations')
                                 }

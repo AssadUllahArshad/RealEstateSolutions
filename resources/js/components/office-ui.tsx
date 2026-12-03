@@ -140,39 +140,88 @@ export function StatusBadge({
         </span>
     );
 }
-export function Pager({
-    prev_page_url,
-    next_page_url,
-}: {
+export type PageLinks = {
     prev_page_url: string | null;
     next_page_url: string | null;
-}) {
+    links?: {
+        url: string | null;
+        label: string;
+        page?: number | null;
+        active: boolean;
+    }[];
+};
+
+export function Pager({ prev_page_url, next_page_url, links }: PageLinks) {
     const t = useTranslate();
+    if (!prev_page_url && !next_page_url) return null;
+
+    const items = [
+        {
+            url: prev_page_url,
+            label: t('Previous page'),
+            active: false,
+            arrow: '<',
+        },
+        ...(links?.slice(1, -1).map((link) => ({
+            ...link,
+            label: link.page == null ? '...' : String(link.page),
+            arrow: null,
+        })) ?? []),
+        {
+            url: next_page_url,
+            label: t('Next page'),
+            active: false,
+            arrow: '>',
+        },
+    ];
+
     return (
-        <nav
-            aria-label={t('Results pages')}
-            className="flex justify-between border-t px-5 py-4 text-sm"
-        >
-            {prev_page_url ? (
-                <Link
-                    className="font-medium text-blue-600"
-                    href={prev_page_url}
-                >
-                    {t('Previous page')}
-                </Link>
-            ) : (
-                <span />
-            )}
-            {next_page_url ? (
-                <Link
-                    className="font-medium text-blue-600"
-                    href={next_page_url}
-                >
-                    {t('Next page')}
-                </Link>
-            ) : (
-                <span />
-            )}
+        <nav aria-label={t('Results pages')} className="ef-pager border-t p-3">
+            <ul className="pagination">
+                {items.map(({ url, label, active, arrow }, index) => (
+                    <li
+                        key={index}
+                        className={`page-item${active ? ' active' : !url ? ' disabled' : ''}`}
+                    >
+                        {url && !active ? (
+                            <Link
+                                href={url}
+                                className="page-link"
+                                aria-label={arrow ? label : undefined}
+                            >
+                                {arrow ? (
+                                    <span
+                                        className="page-arrow"
+                                        aria-hidden="true"
+                                    >
+                                        {arrow}
+                                    </span>
+                                ) : (
+                                    label
+                                )}
+                            </Link>
+                        ) : (
+                            <span
+                                className="page-link"
+                                aria-current={active ? 'page' : undefined}
+                                aria-disabled={!active || undefined}
+                                aria-label={arrow ? label : undefined}
+                            >
+                                {arrow ? (
+                                    <span
+                                        className="page-arrow"
+                                        aria-hidden="true"
+                                    >
+                                        {arrow}
+                                    </span>
+                                ) : (
+                                    label
+                                )}
+                            </span>
+                        )}
+                    </li>
+                ))}
+            </ul>
         </nav>
     );
 }

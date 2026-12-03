@@ -314,9 +314,16 @@ export default function Expenses({
                                 type="date"
                                 defaultValue={filters.to ?? ''}
                             />
-                            <Button className="h-11" variant="outline">
-                                {t('Apply')}
-                            </Button>
+                            <div className="flex flex-wrap gap-2 self-end">
+                                <Button className="h-11">{t('Apply')}</Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-11"
+                                >
+                                    <a href="/finance/expenses">{t('Clear')}</a>
+                                </Button>
+                            </div>
                         </form>
                         <p className="font-semibold">
                             {t('Period total')}: {formatPkr(total)}
@@ -395,10 +402,7 @@ export default function Expenses({
                                     </tbody>
                                 </table>
                             </div>
-                            <Pager
-                                prev_page_url={expenses.prev_page_url}
-                                next_page_url={expenses.next_page_url}
-                            />
+                            <Pager {...expenses} />
                         </>
                     )}
                 </section>

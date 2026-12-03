@@ -89,9 +89,16 @@ export default function Sales({
                                 )}
                                 maxLength={160}
                             />
-                            <Button className="h-11" variant="outline">
-                                {t('Search')}
-                            </Button>
+                            <div className="flex flex-wrap gap-2 self-end">
+                                <Button className="h-11">{t('Search')}</Button>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    className="h-11"
+                                >
+                                    <a href="/sales">{t('Clear')}</a>
+                                </Button>
+                            </div>
                         </form>
                         <span className="text-xs text-muted-foreground">
                             {drafts.total} drafts

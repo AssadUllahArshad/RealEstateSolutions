@@ -1,3 +1,4 @@
+import { Pager } from '@/components/office-ui';
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import ExportMenu from '@/components/export-menu';
@@ -178,19 +179,7 @@ export default function Team({ users, recentChanges }: Props) {
                         </tbody>
                     </table>
                 </div>
-                <nav
-                    className="flex justify-between text-sm"
-                    aria-label="Team pages"
-                >
-                    {users.prev_page_url ? (
-                        <Link href={users.prev_page_url}>Previous</Link>
-                    ) : (
-                        <span />
-                    )}
-                    {users.next_page_url && (
-                        <Link href={users.next_page_url}>Next</Link>
-                    )}
-                </nav>
+                <Pager {...users} />
                 <section className="rounded-xl border bg-card p-5">
                     <h2 className="font-semibold">Recent access changes</h2>
                     {recentChanges.length === 0 ? (
